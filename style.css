@@ -481,6 +481,18 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
   .wy-step .dot { top: 2px; }
   .wy-r-head h2 { font-size: min(4.6vw, 7vh); }
 }
+/* ===== Wordmark matched to the real logo: heavy type, purple "ll", star on the i, smile under the ll ===== */
+.s4 .logo.lg { font: 800 1.55rem/1 "Montserrat", var(--body); letter-spacing: -.01em; color: var(--charcoal); }
+.s4 .logo.lg .ll { color: var(--indigo); letter-spacing: .02em; }
+.s4 .logo.lg .ll::before { content: none; }
+.s4 .logo.lg .ll::after { left: -.14em; right: -.14em; bottom: -.36em; height: .3em; border-width: 3px; border-color: var(--sage); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.s4 .logo.lg .li { position: relative; display: inline-block; }
+.s4 .logo.lg .st { position: absolute; left: 50%; top: -.2em; width: .46em; height: .46em; translate: -50% 0; background: var(--sage); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); transition: rotate .8s var(--ease), scale .4s; }
+.s4 .logo.lg:hover .st { rotate: 144deg; scale: 1.35; }
+/* on dark backgrounds the ll stay purple, just lighter so they show */
+.s4.home .hd:not(.scrolled) .logo.lg .ll { color: #CFCAF6; }
+.s4 .hd.scrolled .logo.lg .ll { color: #A39CEB; }
+.s4 .hd.menu-on.menu-on .logo.lg .ll { color: var(--indigo); }
 
 /* Version B: horizontal services gallery */
 .s4h { padding: 0; height: 520vh; position: relative; }
