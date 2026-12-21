@@ -476,7 +476,7 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
 .s4h-top h2 em { color: var(--indigo); font-style: normal; }
 .s4h-count { font: 700 clamp(1.4rem, 2.4vw, 2.2rem)/1 var(--head); color: var(--indigo); }
 .s4h-track { position: relative; height: min(58vh, 540px); margin-top: 8vh; }
-.s4h-card { position: absolute; left: 50%; top: 50%; width: min(420px, 78vw); height: min(58vh, 540px); margin: calc(min(58vh, 540px) / -2) 0 0 calc(min(420px, 78vw) / -2); border-radius: 28px; padding: clamp(24px, 3vw, 38px); background: var(--c); color: var(--ink); display: flex; flex-direction: column; box-shadow: 0 40px 80px -40px rgba(30,25,70,.5); will-change: transform; cursor: pointer; border: 1px solid rgba(48,48,48,.08); }
+.s4h-card { position: absolute; left: 50%; top: 50%; width: min(420px, 78vw); height: min(58vh, 540px); margin: 0; translate: -50% -50%; border-radius: 28px; padding: clamp(24px, 3vw, 38px); background: var(--c); color: var(--ink); display: flex; flex-direction: column; box-shadow: 0 40px 80px -40px rgba(30,25,70,.5); will-change: transform; cursor: pointer; border: 1px solid rgba(48,48,48,.08); }
 .s4h-card .ic { font-size: clamp(3rem, 6vw, 5rem); line-height: 1; margin-bottom: auto; transition: rotate .8s var(--ease); }
 .s4h-card .ic { display: block; }
 .s4h-card .n { font: 600 .85rem/1 var(--head); opacity: .6; margin-bottom: 14px; }
@@ -494,3 +494,17 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
 }
 @media (prefers-reduced-motion: reduce) { .s4h-word { transition: none; } }
 
+
+/* Short laptop screens: keep every card the same size and its content inside */
+@media (max-height: 820px) and (min-width: 701px) {
+  .s4h-top { top: 84px; }
+  .s4h-top h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+  .s4h-track { margin-top: 12vh; }
+  .s4h-card { width: min(380px, 78vw); height: 420px; padding: 26px 28px; }
+  .s4h-track { height: 420px; }
+  .s4h-card .ic { font-size: 3rem; }
+  .s4h-card h3 { font-size: 1.6rem; }
+  .s4h-card p { font-size: .9rem; margin-bottom: 12px; }
+  .s4h-card .chips li { font-size: .78rem; padding: 5px 11px; }
+  .s4h-foot { bottom: 22px; }
+}
