@@ -72,7 +72,7 @@ window.ES = (() => {
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const st = $('.status', form);
-      if (form.action.includes('YOUR_FORM_ID')) { st.textContent = 'Preview only: the form will send to contact@estellify.com once it is connected.'; return; }
+      if (form.action.includes('YOUR_FORM_ID')) { st.textContent = 'Preview only: the form will send to contact@e-stellify.com once it is connected.'; return; }
       st.textContent = 'Sending…';
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
