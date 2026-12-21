@@ -490,7 +490,14 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
 @media (max-width: 760px) {
   .s4h-foot span { display: none; }
   .s4h-top { flex-direction: column; align-items: flex-start; gap: 10px; top: 80px; }
-  .s4h-track { margin-top: 14vh; }
+  .s4h-track { margin-top: 14vh; height: min(62vh, 470px); }
+  .s4h-card { width: 80vw; height: min(62vh, 470px); padding: 24px; }
+  .s4h-card .ic { font-size: 2.8rem; }
+  .s4h-card h3 { font-size: 1.5rem; }
+  .s4h-card p { font-size: .88rem; margin-bottom: 10px; }
+  .s4h-card .chips { margin-top: 12px; gap: 6px; }
+  .s4h-card .chips li { font-size: .76rem; padding: 5px 11px; }
+  .s4h-word { font-size: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .s4h-word { transition: none; } }
 
@@ -507,4 +514,16 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
   .s4h-card p { font-size: .9rem; margin-bottom: 12px; }
   .s4h-card .chips li { font-size: .78rem; padding: 5px 11px; }
   .s4h-foot { bottom: 22px; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .s4h-top { top: 66px; }
+  .s4h-top h2 { font-size: 1.4rem; }
+  .s4h-track { margin-top: 13vh; height: 380px; }
+  .s4h-card { height: 380px; padding: 20px 22px; }
+  .s4h-card .ic { font-size: 2.2rem; }
+  .s4h-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+  .s4h-card p { font-size: .82rem; line-height: 1.45; }
+  .s4h-card .chips { margin-top: 8px; gap: 5px; }
+  .s4h-card .chips li { font-size: .72rem; padding: 4px 10px; }
+  .s4h-foot { bottom: 18px; }
 }

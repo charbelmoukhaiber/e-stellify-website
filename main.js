@@ -254,12 +254,14 @@
     };
     const draw = () => {
       f += (target - f) * .12;
-      const gap = Math.min(innerWidth * .3, 400);
+      const phone = innerWidth <= 700;
+      const gap = phone ? innerWidth * .84 : Math.min(innerWidth * .3, 400);
       cards.forEach((c, i) => {
         const d = i - f, ad = Math.abs(d);
-        const sc = Math.max(.5, 1 - ad * .26);
-        const x = Math.sign(d) * (ad < 1 ? ad * gap : gap + (ad - 1) * gap * .5);
-        c.style.transform = `translateX(${x}px) scale(${sc}) rotateY(${Math.max(-35, Math.min(35, -d * 22))}deg)`;
+        const sc = phone ? Math.max(.78, 1 - ad * .14) : Math.max(.5, 1 - ad * .26);
+        const x = phone ? d * gap : Math.sign(d) * (ad < 1 ? ad * gap : gap + (ad - 1) * gap * .5);
+        const rot = phone ? Math.max(-18, Math.min(18, -d * 14)) : Math.max(-35, Math.min(35, -d * 22));
+        c.style.transform = `translateX(${x}px) scale(${sc}) rotateY(${rot}deg)`;
         c.style.zIndex = 10 - Math.round(ad * 2);
         c.style.filter = `brightness(${1 - Math.min(ad, 2) * .08})`;
         c.style.opacity = ad > 2.8 ? 0 : 1;
