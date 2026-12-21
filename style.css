@@ -555,3 +555,10 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
   .s4h-card .chips li { font-size: .72rem; padding: 4px 10px; }
   .s4h-foot { bottom: 18px; }
 }
+
+/* Phones: one screen tall, swipe sideways between services */
+.s4h.swipe { height: auto; }
+.s4h.swipe .s4h-sticky { position: relative; height: 100svh; min-height: 600px; max-height: 760px; touch-action: pan-y; }
+.s4h-swipe-hint { display: none; }
+.s4h.swipe .s4h-swipe-hint { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.s4h.swipe .s4h-foot { padding-right: 96px; bottom: 34px; }

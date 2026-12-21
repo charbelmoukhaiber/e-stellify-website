@@ -246,12 +246,30 @@
     const word = document.getElementById('s4hword'), bar = document.getElementById('s4hbar');
     const tint = ['#E9E7F4', '#EDF3E8', '#E6E6E4', '#F7F6F3', '#ECEBF8'];
     let cur = -1, f = 0, target = 0;
+    // Phones: the section stays one screen tall and you swipe left/right between services
+    const isPhone = () => matchMedia('(max-width: 700px)').matches;
+    let idx = 0;
+    const go = i => { idx = Math.max(0, Math.min(cards.length - 1, i)); target = idx; bar.style.transform = `scaleX(${idx / (cards.length - 1)})`; };
     const read = () => {
+      sec.classList.toggle('swipe', isPhone());
+      if (isPhone()) { bar.style.transform = `scaleX(${idx / (cards.length - 1)})`; return; }
       const r = sec.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / (sec.offsetHeight - innerHeight)));
       target = p * (cards.length - 1);
       bar.style.transform = `scaleX(${p})`;
     };
+    let sx = 0, sy = 0, swiping = false;
+    sticky.addEventListener('touchstart', e => { if (!isPhone()) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true; }, { passive: true });
+    sticky.addEventListener('touchmove', e => {
+      if (!swiping || !isPhone()) return;
+      const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (Math.abs(dx) > Math.abs(dy)) f = idx - Math.max(-1, Math.min(1, dx / (innerWidth * .8)));
+    }, { passive: true });
+    sticky.addEventListener('touchend', e => {
+      if (!swiping || !isPhone()) return; swiping = false;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1)); else target = idx;
+    });
     const draw = () => {
       f += (target - f) * .12;
       const phone = innerWidth <= 700;
@@ -280,6 +298,7 @@
     cards.forEach((c, i) => c.addEventListener('click', e => {
       if (i === cur) return;
       e.preventDefault();
+      if (isPhone()) { go(i); return; }
       const top = sec.getBoundingClientRect().top + scrollY + (sec.offsetHeight - innerHeight) * (i / (cards.length - 1));
       scrollTo({ top, behavior: 'smooth' });
     }));
