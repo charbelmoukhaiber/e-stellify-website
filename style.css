@@ -492,6 +492,12 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
 .s4.home .hd:not(.scrolled) .logo.lg .ll { color: #CFCAF6; }
 .s4 .hd.scrolled .logo.lg .ll { color: #A39CEB; }
 .s4 .hd.menu-on.menu-on .logo.lg .ll { color: var(--indigo); }
+/* Phone menu: the logo sits centered at the top while the menu is open */
+@media (max-width: 960px) {
+  .s4 .hd.menu-on.menu-on .burger { margin-left: auto; }
+  .s4 .hd.menu-on.menu-on .logo.lg { position: fixed; top: 30px; left: 50%; translate: -50% 0; z-index: 3; font-size: 1.9rem; animation: lgIn .6s var(--ease) both; }
+}
+@keyframes lgIn { from { opacity: 0; transform: translateY(-10px) scale(.92); } }
 
 /* Version B: horizontal services gallery */
 .s4h { padding: 0; height: 520vh; position: relative; }
