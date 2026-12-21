@@ -498,6 +498,22 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
   .s4 .hd.menu-on.menu-on .logo.lg { position: fixed; top: 30px; left: 50%; translate: -50% 0; z-index: 3; font-size: 1.9rem; animation: lgIn .6s var(--ease) both; }
 }
 @keyframes lgIn { from { opacity: 0; transform: translateY(-10px) scale(.92); } }
+/* Phones: a soft brand-colored backdrop instead of plain off-white */
+@media (max-width: 700px) {
+  body.s4 { background: #ECE9F6; }
+  body.s4::before { content: ""; position: fixed; inset: -20vh -30vw; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(38vh 38vh at 12% 12%, rgba(80,72,152,.38), transparent 70%),
+      radial-gradient(42vh 42vh at 92% 38%, rgba(156,188,132,.55), transparent 70%),
+      radial-gradient(40vh 40vh at 18% 72%, rgba(106,98,196,.32), transparent 70%),
+      radial-gradient(36vh 36vh at 85% 92%, rgba(156,188,132,.45), transparent 70%);
+    animation: phDrift 18s ease-in-out infinite alternate; }
+  body.s4 main, body.s4 > section { position: relative; }
+  .s4 .ap-side { border-radius: 24px; padding: 10px 12px; margin: 0 -12px; background: rgba(241,239,248,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .s4 .menu { background: #F1EFF8; }
+}
+@keyframes phDrift { to { transform: translate3d(6vw, -4vh, 0) rotate(8deg); } }
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { body.s4::before { animation: none; } }
 
 /* Version B: horizontal services gallery */
 .s4h { padding: 0; height: 520vh; position: relative; }
