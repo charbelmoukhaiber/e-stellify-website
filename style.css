@@ -465,6 +465,11 @@ body.entering .curtain, body.entering .curtain::before { clip-path: circle(0% at
 .photo.real::before { display: none; }
 .photo.real img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .8s var(--ease); }
 .photo.real:hover img { transform: scale(1.04); }
+/* Founder photo: always leave room for the chapter title on shorter laptop screens */
+@media (min-width: 961px) {
+  .ap-sticky { top: 100px; }
+  .ap-sticky .photo.real { width: min(100%, calc((100vh - 280px) / 1.1), 440px); }
+}
 
 /* Version B: horizontal services gallery */
 .s4h { padding: 0; height: 520vh; position: relative; }
