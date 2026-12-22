@@ -251,3 +251,11 @@ html{background:#ECE9F6}
   .wy-come{padding:72px 0 84px!important}
   .wy-come-t{font-size:min(2.7rem,11.4vw)!important;line-height:1.08!important}
 }
+/* Phone inner pages: the circling words and a star, no face */
+@media (max-width:700px){
+  .ph .ha-mark{display:none}
+  .ph .ha-ring{display:block;inset:auto!important;right:0!important;top:-4px!important;width:156px;height:156px;overflow:visible}
+  .ph .ha-ring text{font-size:30px;font-weight:700;letter-spacing:4px;opacity:1}
+  .ph .ha-tilt::after{content:"";position:absolute;right:53px;top:49px;width:50px;height:50px;background:var(--sage);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+  .ph .ha-chip.k1{right:164px}
+}

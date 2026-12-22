@@ -11,3 +11,15 @@ addEventListener('DOMContentLoaded', () => document.querySelectorAll('.sv-panel 
   b.addEventListener('click', () => { const o = p.parentElement.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Read more'; });
   p.after(b);
 }));
+/* Inner pages (phone): one larger phrase around the circle, spaced to close the ring evenly */
+addEventListener('DOMContentLoaded', () => {
+  if (innerWidth > 700) return;
+  const tp = document.querySelector('.ph .ha-ring textPath'); if (!tp) return;
+  tp.textContent = 'e-stellify · brands that shine · ';
+  const t = tp.parentElement, n = tp.textContent.length;
+  document.fonts.ready.then(() => {
+    t.style.letterSpacing = '0px';
+    const w = t.getComputedTextLength();
+    if (w) t.style.letterSpacing = Math.max(0, (2 * Math.PI * 128 - w) / n - .15).toFixed(2) + 'px';
+  });
+});
