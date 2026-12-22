@@ -28,3 +28,18 @@ addEventListener('DOMContentLoaded', () => {
   };
   document.fonts.ready.then(all); addEventListener('load', all);
 });
+/* Always show the newest version: if the browser kept an older copy of this page, load the new one, once */
+addEventListener('load', () => {
+  const ver = t => (t.match(/tweaks\.js\?v=(\d+)/) || [])[1];
+  const mine = ver(document.documentElement.outerHTML);
+  if (!mine || !/^https?:/.test(location.protocol)) return;
+  fetch(location.pathname, { cache: 'no-cache' }).then(r => (r.ok ? r.text() : '')).then(t => {
+    const live = ver(t);
+    if (!live || +live <= +mine || scrollY > 200) return;
+    try {
+      if (sessionStorage.getItem('fresh' + location.pathname) === live) return;
+      sessionStorage.setItem('fresh' + location.pathname, live);
+    } catch (e) { return; }
+    location.reload();
+  }).catch(() => {});
+});
