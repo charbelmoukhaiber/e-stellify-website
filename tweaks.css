@@ -202,16 +202,12 @@ html .s4-hero{background:
   html body .s4-hero{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.9) 100%)!important}
   .s4-state{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.9) 50%,rgba(233,231,244,1) 100%)!important}
 }
-/* Why us: "That's where" on the left, "we come in." stepped to the right, close together */
-.wy-come-t{line-height:.98!important}
-.wy-come-t .l2{justify-self:start!important;padding-left:2.4em}
 .wy-problem{padding-bottom:clamp(20px,3vh,40px)!important}
-@media (max-width:700px){.wy-come-t .l2{padding-left:1.6em}}
 /* About: shorter, tighter story */
 .ap-steps{gap:14vh!important;padding:8vh 0 14vh!important}
 .ap-step p{font-size:clamp(1.2rem,1.9vw,1.65rem)!important;line-height:1.4!important;max-width:34ch}
 @media (max-width:700px){.ap-steps{gap:9vh!important;padding:5vh 0 9vh!important}.ap-step p{font-size:1.15rem!important}}
-/* Why us: second line tucked closer */
-.wy-come-t{line-height:.9!important}
-.wy-come-t .l2{padding-left:1.3em!important}
-@media (max-width:700px){.wy-come-t .l2{padding-left:1em!important}}
+/* Why us: "That's where" on the left, "we come in." on the right, sliding in from each side */
+.wy-come-t .l2{justify-self:end!important;padding-left:0!important}
+.wy-come-t{line-height:.98!important}
+@media (max-width:960px){.wy-come-t span{white-space:nowrap!important}}
