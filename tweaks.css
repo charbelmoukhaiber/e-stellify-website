@@ -127,10 +127,6 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
 }
 @keyframes stFloat{50%{translate:0 -7px}}
 @media (prefers-reduced-motion:reduce){.s4-hero .sticker{animation:none}}
-/* Why us: "That's where / we come in." sits together */
-.wy-come-t .l2{justify-self:start!important;padding-left:.9em}
-.wy-come-t{line-height:.98!important}
-.wy-problem{padding-bottom:clamp(20px,3vh,40px)!important}
 /* hero title: letters no longer react to the cursor */
 .s4-hero h1 .ch{transform:none!important;font-variation-settings:"wght" 600!important}
 /* service cards back to the tall rectangle shape of the sample */
@@ -206,3 +202,8 @@ html .s4-hero{background:
   html body .s4-hero{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.9) 100%)!important}
   .s4-state{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.9) 50%,rgba(233,231,244,1) 100%)!important}
 }
+/* Why us: "That's where" on the left, "we come in." stepped to the right, close together */
+.wy-come-t{line-height:.98!important}
+.wy-come-t .l2{justify-self:start!important;padding-left:2.4em}
+.wy-problem{padding-bottom:clamp(20px,3vh,40px)!important}
+@media (max-width:700px){.wy-come-t .l2{padding-left:1.6em}}
