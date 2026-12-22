@@ -16,21 +16,21 @@ window.ES = (() => {
     document.body.style.overflow = open ? 'hidden' : '';
   });
 
-  /* Page transition */
-  const curtain = $('.curtain');
-  requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.add('leaving-in'); document.body.classList.remove('entering'); }));
+  /* Page change: the page fades out softly, the next one fades in (see tweaks.css) */
   $$('a[href]').forEach(a => {
     const href = a.getAttribute('href');
     if (!/\.html(\?|#|$)/.test(href) || a.target === '_blank') return;
     a.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || reduce) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || reduce) return;
+      const to = new URL(a.href);
+      if (to.pathname === location.pathname && to.hash) return;
       e.preventDefault();
-      curtain.style.setProperty('--cx', e.clientX + 'px'); curtain.style.setProperty('--cy', e.clientY + 'px');
-      document.body.classList.remove('leaving-in'); curtain.classList.add('go');
-      setTimeout(() => location.href = href, 470);
+      document.body.classList.add('fade-out');
+      setTimeout(() => { location.href = href; }, 180);
+      setTimeout(() => document.body.classList.remove('fade-out'), 4000);
     });
   });
-  addEventListener('pageshow', e => { if (e.persisted) curtain.classList.remove('go'); });
+  addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('fade-out'); });
 
   /* Reveal */
   const ro = new IntersectionObserver(es => es.forEach(e => {

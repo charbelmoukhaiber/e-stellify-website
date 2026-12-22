@@ -348,3 +348,12 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
   .s4-pk-rec{top:24px;right:24px;transition:top .6s cubic-bezier(.7,0,.2,1),right .6s cubic-bezier(.7,0,.2,1),transform .6s cubic-bezier(.7,0,.2,1)}
   .s4-pk.p2:not(.open) .s4-pk-rec{top:30%;right:50%;transform:translateX(50%) scale(1.22)}
 }
+/* Page change: soft fade, no loading screen */
+.curtain{display:none!important}
+@media (min-width:701px){html{background:var(--bg)}}
+@keyframes pgIn{from{opacity:0}}
+@keyframes pgRise{from{opacity:0;translate:0 10px}}
+body>.hd,body>.ft,body>.wa{animation:pgIn .32s ease backwards}
+body>main{animation:pgRise .36s cubic-bezier(.2,.7,.2,1) backwards}
+body.fade-out>*{opacity:0!important;transition:opacity .18s ease!important}
+@media (prefers-reduced-motion:reduce){body>*{animation:none!important}}
