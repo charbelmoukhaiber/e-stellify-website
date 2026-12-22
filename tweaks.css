@@ -328,3 +328,5 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
   .wy-problem p{font-size:clamp(1.6rem,2.3vw,2.2rem)!important;line-height:1.35!important;font-weight:500!important}
   .wy-come{padding:clamp(96px,17vh,170px) 0 clamp(84px,14vh,140px)!important}
 }
+/* Services (phone and tablet): Digital Consultancy box stands out from the page like the others */
+@media (max-width:960px){.sv-panel[data-i="3"]{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(80,72,152,.3)}}
