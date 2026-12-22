@@ -169,7 +169,4 @@
       k.addEventListener('focus', () => openPk(k));
     });
   }
-  /* Hero art: the tags stay still; the circling words make one 2-second turn on arrival, then stop */
-  const ring = $('.ha-ring');
-  if (ring && !reduce) ring.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 2000, delay: 300, easing: 'cubic-bezier(.35,0,.2,1)' });
 }

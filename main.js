@@ -16,19 +16,6 @@
     const end = e => { if (e.pointerId !== id) return; id = null; st.classList.remove('drag'); };
     st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
   });
-  /* Stickers float for about 4 seconds on arrival, then settle in place */
-  if (!reduce) {
-    const sts = $$('.sticker', board);
-    const t0 = performance.now(), FULL = 3000, END = 4200;
-    const loop = now => {
-      const t = now - t0;
-      if (t >= END) { sts.forEach(s => { s.style.translate = ''; }); return; }
-      const fade = Math.min(1, t / 400) * (t < FULL ? 1 : (1 + Math.cos(Math.PI * (t - FULL) / (END - FULL))) / 2);
-      sts.forEach((s, i) => { s.style.translate = `0 ${(Math.sin(t / 420 + i) * 8 * fade).toFixed(2)}px`; });
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
   /* Hero title: split into letters; letters near the cursor get bolder and lift */
   const h1 = $('#s4h1'), word = $('#s4word'), heroEl = $('#s4hero');
   const split = el => {
@@ -98,16 +85,6 @@
     });
     wrap(stp);
   }
-  /* Badge: one smooth turn (2 seconds) the first time it comes into view, then it stays still */
-  const badge = $('.s4-badge');
-  if (badge && !reduce) {
-    const seen = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
-      seen.disconnect();
-      badge.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 2000, easing: 'cubic-bezier(.35,0,.2,1)' });
-    }, { threshold: .6 });
-    seen.observe(badge);
-  }
   /* About / Why tiles and packages: tilt toward the cursor with a soft light */
   if (window.matchMedia('(hover: hover)').matches) {
     $$('.s4-tile, .pk').forEach(c => {
@@ -169,7 +146,6 @@
     const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height * .9)));
     const lit = Math.round(p * stWords.length * 1.15);
     stWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
-    if (badge) badge.style.scale = (.6 + Math.min(1, p * 2) * .4).toFixed(3);
   };
   addEventListener('scroll', onTrans, { passive: true }); addEventListener('resize', onTrans); onTrans();
   /* Big services heading: the two lines slide in from opposite sides as you scroll */

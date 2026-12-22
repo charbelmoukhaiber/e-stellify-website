@@ -310,3 +310,9 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
   .ft-big{text-align:left;font-size:min(4rem,16.5vw);margin:26px 0 6px;padding-right:76px}
   .ft-bot{justify-content:flex-start;gap:6px 22px;padding-right:76px}
 }
+/* Nothing spins, floats or twinkles: bubbles, round words and logos stay still */
+.s4-badge,.ha-ring,.ha-star,.cur-star,.logo .ll::before,.s4-big em::after{animation:none!important}
+.s4 .logo:hover .ll::before{rotate:none!important;scale:none!important}
+.s4 .logo:hover .ll::after{transform:none!important}
+.s4 .logo.lg:hover .st{rotate:none!important;scale:none!important}
+.s4-badge:hover{scale:none}
