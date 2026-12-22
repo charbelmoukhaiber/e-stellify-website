@@ -322,3 +322,9 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
 @media (max-width:700px){.s4-pk-rec{top:22px;right:20px;padding:8px 13px;font-size:.8rem}}
 /* Laptop: the same green star inside the round words */
 @media (min-width:701px){.s4-state .s4-badge{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239CBC84' d='M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z'/%3E%3C/svg%3E") center/31% no-repeat}}
+/* Why us (laptop): clear space between the paragraph, the big line and the purple box */
+@media (min-width:701px){
+  .wy-problem{padding-bottom:0!important}
+  .wy-problem p{font-size:clamp(1.6rem,2.3vw,2.2rem)!important;line-height:1.35!important;font-weight:500!important}
+  .wy-come{padding:clamp(96px,17vh,170px) 0 clamp(84px,14vh,140px)!important}
+}
