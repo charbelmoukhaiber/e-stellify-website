@@ -33,6 +33,15 @@ addEventListener('load', () => {
   const ver = t => (t.match(/tweaks\.js\?v=(\d+)/) || [])[1];
   const mine = ver(document.documentElement.outerHTML);
   if (!mine || !/^https?:/.test(location.protocol)) return;
+  /* Refresh the saved copies of the other pages too, once per version, so every link opens the new one */
+  try {
+    if (sessionStorage.getItem('pages') !== mine) {
+      sessionStorage.setItem('pages', mine);
+      const here = location.pathname.split('/').pop();
+      ['index.html', 'about.html', 'why-us.html', 'services.html', 'contact.html'].filter(n => n !== here)
+        .forEach(n => fetch(n, { cache: 'no-cache' }).catch(() => {}));
+    }
+  } catch (e) {}
   fetch(location.pathname, { cache: 'no-cache' }).then(r => (r.ok ? r.text() : '')).then(t => {
     const live = ver(t);
     if (!live || +live <= +mine || scrollY > 200) return;
