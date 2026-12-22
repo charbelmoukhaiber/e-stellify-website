@@ -357,3 +357,8 @@ body>.hd,body>.ft,body>.wa{animation:pgIn .32s ease backwards}
 body>main{animation:pgRise .36s cubic-bezier(.2,.7,.2,1) backwards}
 body.fade-out>*{opacity:0!important;transition:opacity .18s ease!important}
 @media (prefers-reduced-motion:reduce){body>*{animation:none!important}}
+/* About us: closer spacing now that the dark section is gone, and the SEO card stays inside its box on phones */
+.ap-steps{padding-bottom:3vh!important}
+main .ap-skills{padding-top:clamp(70px,8vw,120px)}
+@media (max-width:700px){.ap-steps{padding-bottom:1vh!important}main .ap-skills{padding-top:64px}.ap-chip.c4{left:auto!important;right:14px;top:auto!important;bottom:22px;max-width:none;white-space:nowrap}}
+@media (min-width:701px){main .ap-story{padding-bottom:50px}}
