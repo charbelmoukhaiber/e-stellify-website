@@ -16,12 +16,15 @@
     const end = e => { if (e.pointerId !== id) return; id = null; st.classList.remove('drag'); };
     st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
   });
-  /* Idle float */
+  /* Stickers float for about 4 seconds on arrival, then settle in place */
   if (!reduce) {
     const sts = $$('.sticker', board);
-    const t0 = performance.now();
+    const t0 = performance.now(), FULL = 3000, END = 4200;
     const loop = now => {
-      sts.forEach((s, i) => { if (!s.classList.contains('drag')) s.style.marginTop = Math.sin((now - t0) / 900 + i) * 6 + 'px'; });
+      const t = now - t0;
+      if (t >= END) { sts.forEach(s => { s.style.translate = ''; }); return; }
+      const fade = Math.min(1, t / 400) * (t < FULL ? 1 : (1 + Math.cos(Math.PI * (t - FULL) / (END - FULL))) / 2);
+      sts.forEach((s, i) => { s.style.translate = `0 ${(Math.sin(t / 420 + i) * 8 * fade).toFixed(2)}px`; });
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);

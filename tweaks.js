@@ -11,15 +11,20 @@ addEventListener('DOMContentLoaded', () => document.querySelectorAll('.sv-panel 
   b.addEventListener('click', () => { const o = p.parentElement.classList.toggle('open'); b.textContent = o ? 'Show less' : 'Read more'; });
   p.after(b);
 }));
-/* Inner pages (phone): one larger phrase around the circle, spaced to close the ring evenly */
+/* Circling words: space the letters so the phrase closes its ring exactly, never overlapping */
 addEventListener('DOMContentLoaded', () => {
-  if (innerWidth > 700) return;
-  const tp = document.querySelector('.ph .ha-ring textPath'); if (!tp) return;
-  tp.textContent = 'e-stellify · brands that shine · ';
-  const t = tp.parentElement, n = tp.textContent.length;
-  document.fonts.ready.then(() => {
+  const inner = document.querySelector('.ph .ha-ring textPath');
+  if (inner && innerWidth <= 700) inner.textContent = 'e-stellify · brands that shine · ';
+  const fit = (tp, r) => {
+    const t = tp.parentElement;
     t.style.letterSpacing = '0px';
     const w = t.getComputedTextLength();
-    if (w) t.style.letterSpacing = Math.max(0, (2 * Math.PI * 128 - w) / n - .15).toFixed(2) + 'px';
-  });
+    if (w) t.style.letterSpacing = ((2 * Math.PI * r - w) / tp.textContent.length * .985).toFixed(3) + 'px';
+  };
+  const all = () => {
+    if (inner) fit(inner, 128);
+    const badge = document.querySelector('.s4-badge textPath');
+    if (badge) fit(badge, 38);
+  };
+  document.fonts.ready.then(all); addEventListener('load', all);
 });

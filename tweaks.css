@@ -122,11 +122,8 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
 @media (min-width:701px){.s4-hero h1{font-size:clamp(2.6rem,5.9vw,5.3rem)!important}}
 /* phone: float the hero stickers with a transform so the page height never changes (stops the page drifting by itself) */
 @media (max-width:700px){
-  .s4-hero .sticker{margin-top:0!important;animation:stFloat 3.6s ease-in-out infinite}
-  .s4-hero .sticker.st3{animation-delay:-.9s}.s4-hero .sticker.st5{animation-delay:-1.8s}.s4-hero .sticker.st7{animation-delay:-2.7s}
+  .s4-hero .sticker{margin-top:0!important;animation:none}
 }
-@keyframes stFloat{50%{translate:0 -7px}}
-@media (prefers-reduced-motion:reduce){.s4-hero .sticker{animation:none}}
 /* hero title: letters no longer react to the cursor */
 .s4-hero h1 .ch{transform:none!important;font-variation-settings:"wght" 600!important}
 /* service cards back to the tall rectangle shape of the sample */
@@ -259,3 +256,8 @@ html{background:#ECE9F6}
   .ph .ha-tilt::after{content:"";position:absolute;right:53px;top:49px;width:50px;height:50px;background:var(--sage);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
   .ph .ha-chip.k1{right:164px}
 }
+/* Book a call in brand purple */
+html .s4-hero .s4-btn{background:var(--indigo);border-color:var(--indigo);color:#fff}
+html .s4-hero .s4-btn::before{background:var(--ink)}
+html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
+.s4-badge text{font-size:9px}
