@@ -211,3 +211,5 @@ html .s4-hero{background:
 .wy-come-t .l2{justify-self:end!important;padding-left:0!important}
 .wy-come-t{line-height:.98!important}
 @media (max-width:960px){.wy-come-t span{white-space:nowrap!important}}
+/* No dragging the About skill chips, no spinning the round badge */
+.ap-chip,.s4-badge{pointer-events:none!important;cursor:default!important}
