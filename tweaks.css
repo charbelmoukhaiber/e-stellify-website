@@ -330,3 +330,16 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
 }
 /* Services (phone and tablet): Digital Consultancy box stands out from the page like the others */
 @media (max-width:960px){.sv-panel[data-i="3"]{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(80,72,152,.3)}}
+/* Inner pages (laptop): round words with the star instead of the smiley; tags sit in the corners, clear of the words */
+@media (min-width:701px){
+  .ph .ha-mark{display:none}
+  .ph .ha-ring{inset:11%}
+  .ph .ha-ring text{font-size:25px;font-weight:700;opacity:1}
+  .ph .ha-tilt::after{content:"";position:absolute;inset:36%;background:var(--sage);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+  .ph .ha-chip{font-weight:600;padding:12px 18px}
+  .ph .ha-chip.k0{left:-4%;right:auto;top:3%;bottom:auto}
+  .ph .ha-chip.k1{left:auto;right:-4%;top:auto;bottom:-3%}
+  .ph .ha-chip.k2{left:-2%;right:auto;top:auto;bottom:2%}
+  .ph .ha-chip.k0{top:1%}
+}
+@media (min-width:701px) and (max-width:960px){.ph .ha{width:300px}.ph .ha-chip{padding:9px 13px;font-size:.8rem}.ph .ha-chip.k0{left:-14%}.ph .ha-chip.k1{right:-16%}.ph .ha-chip.k2{left:-12%}}

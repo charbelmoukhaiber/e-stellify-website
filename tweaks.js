@@ -14,7 +14,7 @@ addEventListener('DOMContentLoaded', () => document.querySelectorAll('.sv-panel 
 /* Circling words: space the letters so the phrase closes its ring exactly, never overlapping */
 addEventListener('DOMContentLoaded', () => {
   const inner = document.querySelector('.ph .ha-ring textPath');
-  if (inner && innerWidth <= 700) inner.textContent = 'e-stellify · brands that shine · ';
+  if (inner) inner.textContent = 'e-stellify · brands that shine · ';
   const fit = (tp, r) => {
     const t = tp.parentElement;
     t.style.letterSpacing = '0px';
