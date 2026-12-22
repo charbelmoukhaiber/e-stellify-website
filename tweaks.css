@@ -383,3 +383,5 @@ main .ap-skills{padding-top:clamp(70px,8vw,120px)}
 .s4-pks .s4-pks-head h2{line-height:1.14!important}
 @media (max-width:700px){.s4-pks .s4-pks-head h2{line-height:1.2!important}}
 main .cta-end h2,.wy-how .wy-how-head h2{line-height:1.12}
+/* Phone: the packages are always open, so no "tap to open" sentence */
+@media (max-width:960px){.pk-hint{display:none}}

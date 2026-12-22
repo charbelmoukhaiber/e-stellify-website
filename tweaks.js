@@ -52,3 +52,11 @@ addEventListener('load', () => {
     location.reload();
   }).catch(() => {});
 });
+/* Contact: a visitor who came from a package button writes about that package */
+addEventListener('DOMContentLoaded', () => {
+  const pk = new URLSearchParams(location.search).get('package');
+  if (!/^(Basic|Premium|Custom) Package$/.test(pk || '')) return;
+  const msg = `Hi e-stellify! I'm interested in the ${pk}.`;
+  document.querySelectorAll('a[href^="https://wa.me/"][href*="text="]').forEach(a => { a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(msg); });
+  document.querySelectorAll('.ct-mail').forEach(a => { a.href += `?subject=${encodeURIComponent(pk)}&body=${encodeURIComponent(msg)}`; });
+});
