@@ -10,9 +10,14 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
   .s4-hero{min-height:auto;padding:120px 0 56px}
   .s4-hero h1{font-size:2.55rem;line-height:1.05}
   .s4-hero p{font-size:1rem}
-  .s4-board{position:relative;height:auto;inset:auto;margin:34px 20px 0;display:flex;flex-wrap:wrap;gap:10px}
-  .sticker{position:static;transform:none;left:auto;top:auto;padding:9px 14px;border-radius:999px;font-size:.85rem;box-shadow:none;cursor:default;pointer-events:none;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)}
-  .sticker .ic{width:22px;height:22px;border-radius:6px;font-size:.7rem;background:rgba(255,255,255,.16);color:#fff}
+  /* phone: the stickers sit in a tidy staggered 2x2 and keep their gentle up-down float */
+  .s4-board{position:relative;height:auto;inset:auto;margin:38px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;align-items:start}
+  .sticker{position:relative;left:auto!important;top:auto!important;justify-self:start;padding:11px 15px;border-radius:16px;font-size:.88rem;display:inline-flex;align-items:center;gap:9px;pointer-events:none;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+  .sticker .ic{width:26px;height:26px;border-radius:8px;font-size:.75rem}
+  .sticker.st1{transform:rotate(-5deg)}
+  .sticker.st3{transform:rotate(3deg);justify-self:end;top:22px!important}
+  .sticker.st5{transform:rotate(4deg)}
+  .sticker.st7{transform:rotate(-4deg);justify-self:end;top:22px!important}
   .sticker.st2,.sticker.st4,.sticker.st6{display:none}
   .s4-badge{width:110px}
   .s4-state p{font-size:1.45rem;line-height:1.3}
