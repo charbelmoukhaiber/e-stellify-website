@@ -266,3 +266,17 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
   .s4-state-grid{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important}
   .s4-state .s4-badge{order:2;align-self:flex-end;width:96px;margin:14px 0 0;background:radial-gradient(circle,transparent 0,transparent 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239CBC84' d='M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z'/%3E%3C/svg%3E") center/30px no-repeat}
 }
+/* Hero bubbles: drawn line icons in brand colours */
+.sticker .ic svg{width:58%;height:58%;display:block}
+.sticker.st1 .ic{background:var(--indigo);color:#fff}
+.sticker.st5 .ic{background:var(--sage);color:#1d2416}
+.sticker.st7 .ic{background:#E4E0F5;color:var(--indigo)}
+/* Phone: a straight, even set of four, all the same height */
+@media (max-width:700px){
+  .s4-hero .s4-board{grid-template-columns:auto 1fr;gap:10px;margin:32px 20px 0}
+  .s4-hero .sticker{transform:none!important;top:auto!important;justify-self:stretch!important;height:56px;padding:0 14px 0 10px;border-radius:18px;gap:10px;font-size:.9rem;font-weight:600;white-space:nowrap;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(80,72,152,.08),0 8px 18px -12px rgba(48,40,100,.28)}
+  .s4-hero .sticker .ic{width:36px;height:36px;border-radius:11px;flex:none}
+  .s4-hero .sticker.st3 .ic{background:var(--charcoal);color:#fff}
+  .s4-hero .sticker.st7{order:1}.s4-hero .sticker.st1{order:2}.s4-hero .sticker.st5{order:3}.s4-hero .sticker.st3{order:4}
+}
+@media (max-width:380px){.s4-hero .sticker{font-size:.82rem;padding:0 10px 0 8px;gap:8px}.s4-hero .sticker .ic{width:32px;height:32px}}
