@@ -98,22 +98,15 @@
     });
     wrap(stp);
   }
-  /* Badge: spins, speeds up when you scroll, and you can grab and spin it */
+  /* Badge: one smooth turn (3.5 seconds) the first time it comes into view, then it stays still */
   const badge = $('.s4-badge');
-  if (badge) {
-    let ang = 0, vel = .4, last = scrollY, grab = null;
-    addEventListener('scroll', () => { vel += Math.sign(vel || 1) * Math.min(Math.abs(scrollY - last) * .04, 6); last = scrollY; }, { passive: true });
-    const angleAt = e => { const r = badge.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
-    badge.addEventListener('pointerdown', e => { badge.setPointerCapture(e.pointerId); grab = angleAt(e); vel = 0; });
-    badge.addEventListener('pointermove', e => { if (grab === null) return; const a = angleAt(e); let d = a - grab; if (d > 180) d -= 360; if (d < -180) d += 360; ang += d; vel = d; grab = a; });
-    const up = () => { grab = null; };
-    badge.addEventListener('pointerup', up); badge.addEventListener('pointercancel', up);
-    const spin = () => {
-      if (grab === null) { ang += vel; vel += ((vel >= 0 ? .4 : -.4) - vel) * .03; }
-      badge.style.transform = `rotate(${ang}deg)`;
-      requestAnimationFrame(spin);
-    };
-    requestAnimationFrame(spin);
+  if (badge && !reduce) {
+    const seen = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      seen.disconnect();
+      badge.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 3500, easing: 'cubic-bezier(.35,0,.2,1)' });
+    }, { threshold: .6 });
+    seen.observe(badge);
   }
   /* About / Why tiles and packages: tilt toward the cursor with a soft light */
   if (window.matchMedia('(hover: hover)').matches) {
