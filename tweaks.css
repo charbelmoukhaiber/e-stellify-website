@@ -244,3 +244,10 @@ html{background:#ECE9F6}
 @media (min-width:701px){.sv-more{display:none}}
 @media (max-width:700px){.ph{padding-top:116px!important}}
 @media (max-width:960px){.wy-come{overflow:hidden!important}}
+/* Why us (phone): one thing at a time. Smaller paragraph, clear space, then the big line */
+@media (max-width:700px){
+  .wy-problem{padding-top:44px!important;padding-bottom:0!important}
+  .wy-problem p{font-size:1.4rem!important;line-height:1.4!important;font-weight:500!important}
+  .wy-come{padding:72px 0 84px!important}
+  .wy-come-t{font-size:min(2.7rem,11.4vw)!important;line-height:1.08!important}
+}

@@ -61,7 +61,7 @@
     }
     if (come && !reduce) {
       const r = come.getBoundingClientRect();
-      const e = 1 - Math.pow(1 - Math.min(1, Math.max(0, (vh - r.top) / (vh * .8))), 3);
+      const e = 1 - Math.pow(1 - Math.min(1, Math.max(0, (vh - r.top) / (vh * (innerWidth <= 700 ? .42 : .8)))), 3);
       $('.l1', come).style.transform = `translateX(${(1 - e) * -45}%)`;
       $('.l2', come).style.transform = `translateX(${(1 - e) * 45}%)`;
     }
