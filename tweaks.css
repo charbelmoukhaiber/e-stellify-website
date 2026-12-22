@@ -131,3 +131,5 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
 .wy-come-t .l2{justify-self:start!important;padding-left:.9em}
 .wy-come-t{line-height:.98!important}
 .wy-problem{padding-bottom:clamp(20px,3vh,40px)!important}
+/* hero title: letters no longer react to the cursor */
+.s4-hero h1 .ch{transform:none!important;font-variation-settings:"wght" 600!important}
