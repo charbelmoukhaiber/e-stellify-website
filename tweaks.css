@@ -152,3 +152,6 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
   .s4-tile .more{grid-column:2;grid-row:3}
 }
 @media (max-width:700px){.s4-tile{padding:30px 24px;align-items:flex-start;text-align:left}}
+/* Get to know us: no About us / Why us buttons */
+.s4b-pills{display:none!important}
+.s4b-head{margin-bottom:clamp(18px,2.4vw,28px)!important}
