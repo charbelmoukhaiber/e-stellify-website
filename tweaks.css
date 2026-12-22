@@ -116,3 +116,5 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
   .s4h-card p{font-size:1rem!important}
 }
 @media (min-width:701px) and (min-height:821px){.s4h-card{height:500px!important}.s4h-track{height:500px!important}}
+/* services title on two lines: "Every service, one goal:" / "we help you shine." */
+@media (min-width:701px){.s4h-top h2 em{display:block}}
