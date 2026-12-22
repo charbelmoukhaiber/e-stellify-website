@@ -196,3 +196,13 @@ html .s4-hero::before{display:none}
 
 html body.s4.home .hd:not(.scrolled) .logo.lg .ll{color:var(--indigo)!important}
 @media (max-width:700px){html body .s4-hero{background:transparent!important}}
+/* "Good communication…" band: white in the middle, blending softly into the top section above and Our services below */
+html .s4-hero{background:
+  radial-gradient(60vmax 50vmax at 88% 8%, rgba(80,72,152,.22), rgba(80,72,152,0) 70%),
+  radial-gradient(34vmax 30vmax at 2% 58%, rgba(156,188,132,.30), rgba(156,188,132,0) 70%),
+  linear-gradient(180deg,#E9E6F4 0%,#EEEBF6 55%,#FFFFFF 100%)!important}
+.s4-state{background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#E9E7F4 100%)!important}
+@media (max-width:700px){
+  html body .s4-hero{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.9) 100%)!important}
+  .s4-state{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.9) 50%,rgba(233,231,244,1) 100%)!important}
+}
