@@ -223,8 +223,15 @@ html{background:#ECE9F6}
 /* Phone: inner pages show the title first, small logo after it */
 @media (max-width:700px){
   .ph .wrap{display:flex;flex-direction:column}
-  .ph .ha{order:10;width:130px!important;margin:26px 0 0!important}
-  .ph .ha-chip{display:none!important}
+  .ph{padding-bottom:36px!important}
+  /* logo and its tags form one full-width row, tags overlapping the logo */
+  .ph .ha{order:10;width:100%!important;height:148px;aspect-ratio:auto;margin:28px 0 0!important}
+  .ph .ha-ring{display:none}
+  .ph .ha-mark{inset:auto!important;right:0!important;top:0!important;width:148px;height:148px;filter:drop-shadow(0 14px 18px rgba(48,40,100,.2))}
+  .ph .ha-chip{padding:13px 18px;font-size:.95rem;font-weight:600}
+  .ph .ha-chip.k0{left:0;top:4px;bottom:auto;right:auto;rotate:-4deg}
+  .ph .ha-chip.k1{left:auto;right:112px;top:52px;bottom:auto;rotate:3deg}
+  .ph .ha-chip.k2{left:10px;top:102px;bottom:auto;right:auto;rotate:-2deg}
   /* Services boxes: compact, long text opens on tap */
   .sv-panel{padding:22px 20px!important;border-radius:22px!important}
   .sv-panel .ic{font-size:2rem!important;margin-bottom:10px!important}
@@ -235,3 +242,5 @@ html{background:#ECE9F6}
   .sv-more{background:none;border:0;padding:0;margin:0 0 4px;font:600 .9rem var(--head);color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85;align-self:flex-start;cursor:pointer}
 }
 @media (min-width:701px){.sv-more{display:none}}
+@media (max-width:700px){.ph{padding-top:116px!important}}
+@media (max-width:960px){.wy-come{overflow:hidden!important}}
