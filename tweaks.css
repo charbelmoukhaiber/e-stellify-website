@@ -368,3 +368,14 @@ main .ap-skills{padding-top:clamp(70px,8vw,120px)}
   .s4-state p em .w,.ap-step .lit em .w{color:var(--indigo)}
   .ap-step .lit .w{opacity:1!important;transition:none!important}
 }
+/* Phone: About us and Why us show all their text straight away; only "That's where we come in" still slides in */
+@media (max-width:700px){
+  .ap-hero .split-h .ch,.wy-hero .split-h .ch{animation:none!important;opacity:1!important;transform:none!important}
+  .wy-big .w{opacity:1!important;transition:none!important}
+  .wy-big em .w{color:var(--indigo)}
+  .wy-step{opacity:1!important;transition:none!important}
+  .wy-step .dot{background:var(--sage)!important;border-color:var(--sage)!important}
+  .wy-line i{transform:none!important}
+  .ap-hero~.cta-end .reveal,.wy-hero~.cta-end .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+@media (max-width:700px){.wy-step .dot{scale:1!important}}
