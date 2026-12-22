@@ -155,3 +155,5 @@ html .s4-state p{font-weight:500;letter-spacing:-.02em}
 /* Get to know us: no About us / Why us buttons */
 .s4b-pills{display:none!important}
 .s4b-head{margin-bottom:clamp(18px,2.4vw,28px)!important}
+/* Get to know us title on the left */
+.s4b-head{align-items:flex-start!important;text-align:left}
