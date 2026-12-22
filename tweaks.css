@@ -343,3 +343,8 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
   .ph .ha-chip.k0{top:1%}
 }
 @media (min-width:701px) and (max-width:960px){.ph .ha{width:300px}.ph .ha-chip{padding:9px 13px;font-size:.8rem}.ph .ha-chip.k0{left:-14%}.ph .ha-chip.k1{right:-16%}.ph .ha-chip.k2{left:-12%}}
+/* Premium closed (laptop): a larger Recommended label in the middle of the card; it moves to the top right as the card opens */
+@media (min-width:961px){
+  .s4-pk-rec{top:24px;right:24px;transition:top .6s cubic-bezier(.7,0,.2,1),right .6s cubic-bezier(.7,0,.2,1),transform .6s cubic-bezier(.7,0,.2,1)}
+  .s4-pk.p2:not(.open) .s4-pk-rec{top:30%;right:50%;transform:translateX(50%) scale(1.22)}
+}
