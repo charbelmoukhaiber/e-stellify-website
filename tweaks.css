@@ -219,3 +219,19 @@ html .s4-hero{background:
   .s4-hero{padding:104px 0 28px!important}
   .s4-hero .s4-badge{display:none!important}
 }
+html{background:#ECE9F6}
+/* Phone: inner pages show the title first, small logo after it */
+@media (max-width:700px){
+  .ph .wrap{display:flex;flex-direction:column}
+  .ph .ha{order:10;width:130px!important;margin:26px 0 0!important}
+  .ph .ha-chip{display:none!important}
+  /* Services boxes: compact, long text opens on tap */
+  .sv-panel{padding:22px 20px!important;border-radius:22px!important}
+  .sv-panel .ic{font-size:2rem!important;margin-bottom:10px!important}
+  .sv-panel h2{font-size:1.55rem!important;margin-bottom:8px!important}
+  .sv-panel .sv-short{font-size:1rem!important;margin-bottom:8px!important}
+  .sv-panel .sv-long{font-size:.92rem!important;line-height:1.5!important;margin-bottom:6px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sv-panel.open .sv-long{-webkit-line-clamp:unset;display:block}
+  .sv-more{background:none;border:0;padding:0;margin:0 0 4px;font:600 .9rem var(--head);color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.85;align-self:flex-start;cursor:pointer}
+}
+@media (min-width:701px){.sv-more{display:none}}
