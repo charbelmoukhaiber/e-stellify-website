@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",function(){if(matchMedia("(hover: none)").matches){document.querySelectorAll(".flip *").forEach(function(e){if(e.children.length===0&&e.textContent.trim()==="Hover to read")e.textContent="Tap to read"})}});

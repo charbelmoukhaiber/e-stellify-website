@@ -162,7 +162,7 @@
     const openPk = k => pks.forEach(x => x.classList.toggle('open', x === k));
     const prem = pks.find(k => k.classList.contains('p2'));
     const row = $('.s4-pk-row'); let tm;
-    row.addEventListener('pointerleave', () => { clearTimeout(tm); openPk(prem); });
+    row.addEventListener('pointerleave', () => { clearTimeout(tm); openPk(null); });
     pks.forEach(k => {
       k.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(tm); tm = setTimeout(() => openPk(k), 180); });
       k.addEventListener('click', () => openPk(k));

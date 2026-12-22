@@ -197,7 +197,7 @@
   const pkRow = $('.s4-pk-row');
   let hoverTimer;
   /* Premium opens first; the others open only when you rest on them, and it goes back to Premium when you leave */
-  if (pkRow) pkRow.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); if (prem) openPk(prem); });
+  if (pkRow) pkRow.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); if (prem) openPk(null); });
   pks.forEach(k => {
     k.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(hoverTimer); hoverTimer = setTimeout(() => openPk(k), 180); });
     k.addEventListener('click', () => openPk(k));
