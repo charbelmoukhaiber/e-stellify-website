@@ -316,3 +316,9 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
 .s4 .logo:hover .ll::after{transform:none!important}
 .s4 .logo.lg:hover .st{rotate:none!important;scale:none!important}
 .s4-badge:hover{scale:none}
+/* Premium package: Recommended label, top right */
+.s4-pk-rec{position:absolute;top:24px;right:24px;z-index:3;padding:9px 15px;border-radius:999px;background:var(--sage);color:#1d2416;font:600 .84rem/1 var(--head);white-space:nowrap;pointer-events:none}
+.s4-pk.p2 .s4-pk-spine .num{visibility:hidden}
+@media (max-width:700px){.s4-pk-rec{top:22px;right:20px;padding:8px 13px;font-size:.8rem}}
+/* Laptop: the same green star inside the round words */
+@media (min-width:701px){.s4-state .s4-badge{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%239CBC84' d='M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z'/%3E%3C/svg%3E") center/31% no-repeat}}
