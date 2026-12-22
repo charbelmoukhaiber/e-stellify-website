@@ -298,3 +298,15 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
 @media (max-width:370px){.s4-hero .sticker{font-size:.8rem;padding:12px 18px 11px 11px}.s4-hero .sticker.st2{font-size:.75rem}}
 /* The circling words no longer spin forever (one turn is played by the page script) */
 .ha-ring{animation:none!important}
+/* Phone footer: Pages and Say hello side by side, compact, clear of the WhatsApp button */
+@media (max-width:700px){
+  .ft{padding:44px 0 26px}
+  .ft-top{grid-template-columns:auto auto!important;justify-content:start;gap:28px clamp(40px,15vw,64px)}
+  .ft-top>:first-child{grid-column:1 / -1}
+  .ft-top p{margin:0}
+  .ft h4{margin-bottom:14px}
+  .ft ul{gap:7px}
+  .ft ul a{font-size:.95rem;white-space:nowrap}
+  .ft-big{text-align:left;font-size:min(4rem,16.5vw);margin:26px 0 6px;padding-right:76px}
+  .ft-bot{justify-content:flex-start;gap:6px 22px;padding-right:76px}
+}
