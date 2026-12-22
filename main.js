@@ -98,13 +98,13 @@
     });
     wrap(stp);
   }
-  /* Badge: one smooth turn (3.5 seconds) the first time it comes into view, then it stays still */
+  /* Badge: one smooth turn (2 seconds) the first time it comes into view, then it stays still */
   const badge = $('.s4-badge');
   if (badge && !reduce) {
     const seen = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return;
       seen.disconnect();
-      badge.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 3500, easing: 'cubic-bezier(.35,0,.2,1)' });
+      badge.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 2000, easing: 'cubic-bezier(.35,0,.2,1)' });
     }, { threshold: .6 });
     seen.observe(badge);
   }

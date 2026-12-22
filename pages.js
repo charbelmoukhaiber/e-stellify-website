@@ -169,16 +169,7 @@
       k.addEventListener('focus', () => openPk(k));
     });
   }
-  /* Hero art: tilts toward the mouse, the chips drift with it */
-  $$('.ha').forEach(ha => {
-    const tilt = $('.ha-tilt', ha), chips = $$('.ha-chip', ha);
-    const sec = ha.closest('section') || document.body;
-    sec.addEventListener('pointermove', e => {
-      const r = ha.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) / innerWidth, y = (e.clientY - r.top - r.height / 2) / innerHeight;
-      tilt.style.setProperty('--ry', (x * 30).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 30).toFixed(2) + 'deg');
-      chips.forEach(c => { const k = +c.dataset.d; c.style.setProperty('--px', (-x * k * 2).toFixed(1) + 'px'); c.style.setProperty('--py', (-y * k * 2).toFixed(1) + 'px'); });
-    });
-    sec.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); chips.forEach(c => { c.style.setProperty('--px', '0px'); c.style.setProperty('--py', '0px'); }); });
-  });
+  /* Hero art: the tags stay still; the circling words make one 2-second turn on arrival, then stop */
+  const ring = $('.ha-ring');
+  if (ring && !reduce) ring.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 2000, delay: 300, easing: 'cubic-bezier(.35,0,.2,1)' });
 }

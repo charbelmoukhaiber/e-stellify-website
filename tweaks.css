@@ -296,3 +296,5 @@ html .s4-hero .s4-btn:hover{color:#fff;border-color:var(--ink)}
   .s4-hero .sticker.st2{padding-right:14px;font-size:.84rem}
 }
 @media (max-width:370px){.s4-hero .sticker{font-size:.8rem;padding:12px 18px 11px 11px}.s4-hero .sticker.st2{font-size:.75rem}}
+/* The circling words no longer spin forever (one turn is played by the page script) */
+.ha-ring{animation:none!important}
