@@ -362,3 +362,9 @@ body.fade-out>*{opacity:0!important;transition:opacity .18s ease!important}
 main .ap-skills{padding-top:clamp(70px,8vw,120px)}
 @media (max-width:700px){.ap-steps{padding-bottom:1vh!important}main .ap-skills{padding-top:64px}.ap-chip.c4{left:auto!important;right:14px;top:auto!important;bottom:22px;max-width:none;white-space:nowrap}}
 @media (min-width:701px){main .ap-story{padding-bottom:50px}}
+/* Phone: the "Good communication" paragraph (main page) and the About us story are fully visible from the start */
+@media (max-width:700px){
+  .s4-state p .w{opacity:1!important;translate:none!important;filter:none!important;transition:none!important}
+  .s4-state p em .w,.ap-step .lit em .w{color:var(--indigo)}
+  .ap-step .lit .w{opacity:1!important;transition:none!important}
+}
