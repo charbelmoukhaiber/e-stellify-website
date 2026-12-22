@@ -379,3 +379,7 @@ main .ap-skills{padding-top:clamp(70px,8vw,120px)}
   .ap-hero~.cta-end .reveal,.wy-hero~.cta-end .reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
 @media (max-width:700px){.wy-step .dot{scale:1!important}}
+/* Packages title: room between the lines so the dot of the i clears the y above it */
+.s4-pks .s4-pks-head h2{line-height:1.14!important}
+@media (max-width:700px){.s4-pks .s4-pks-head h2{line-height:1.2!important}}
+main .cta-end h2,.wy-how .wy-how-head h2{line-height:1.12}
