@@ -106,7 +106,7 @@
   const wpin = $('#wypin');
   /* Services: pinned explorer */
   const spin = $('#svpin'), sbox = $('#svbox'), tabs = $$('.sv-tab'), panels = $$('.sv-panel');
-  const cols = [['#504898', '#fff'], ['#9CBC84', '#1d2416'], ['#303030', '#fff'], ['#ECEAF6', '#303030'], ['#6A62C4', '#fff']];
+  const cols = [['#504898', '#fff'], ['#9CBC84', '#1d2416'], ['#303030', '#fff'], ['#ECEAF6', '#303030'], ['#5F57B8', '#fff']];
   panels.forEach((p, i) => { p.style.setProperty('--pc', cols[i][0]); p.style.setProperty('--pi', cols[i][1]); });
   let scur = -1;
   const showSvc = k => {
