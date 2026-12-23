@@ -41,3 +41,10 @@
 .sv-tab{opacity:.72}
 .sv-panel .sv-long{opacity:1}
 .wy-how .label,.wy-how-head em{color:var(--sage-on-indigo)}
+
+/* Tablets and sideways phones: service cards wide enough to hold all their tags */
+@media (min-width:701px) and (max-width:960px){
+  .s4h-card{width:min(380px,44vw)!important;padding:24px!important}
+  .s4h-card .chips{gap:6px!important}
+  .s4h-card .chips li{padding:6px 11px!important;font-size:.8rem!important}
+}
