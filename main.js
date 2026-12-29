@@ -46,7 +46,11 @@
     wi = (wi + 1) % words.length;
     word.classList.add('out');
     setTimeout(() => {
+      const w0 = word.offsetWidth; word.style.width = 'auto';
       word.textContent = words[wi]; split(word); refresh();
+      /* the centred line glides to its new width instead of jumping */
+      const w1 = word.offsetWidth; word.style.width = w0 + 'px'; void word.offsetWidth; word.style.width = w1 + 'px';
+      setTimeout(() => { word.style.width = ''; }, 440);
       word.setAttribute('aria-label', words[wi]);
       word.classList.remove('out'); word.classList.add('pre');
       void word.offsetWidth;

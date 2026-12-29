@@ -82,13 +82,9 @@ window.ES = (() => {
     });
   }
 
-  let lastY = scrollY;
   const onScroll = () => {
     if (!hd) return;
-    const y = scrollY;
-    hd.classList.toggle('scrolled', y > 30);
-    const menuOpen = document.body.classList.contains('menu-open') || (hd.querySelector('.burger') || {}).ariaExpanded === 'true';
-    if (!menuOpen && Math.abs(y - lastY) > 6) { hd.classList.toggle('away', y > lastY && y > 400); lastY = y; }
+    hd.classList.add('scrolled');
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
